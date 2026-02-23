@@ -1,4 +1,4 @@
-Documento / Resumen Técnico – Integración API Colombia
+Resumen Técnico – Integración API Colombia
 Objetivo
 
 Se realizó la integración con el API público api-colombia.com, específicamente con los endpoints:
