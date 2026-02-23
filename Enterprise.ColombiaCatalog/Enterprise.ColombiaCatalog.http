@@ -1,0 +1,6 @@
+@Enterprise.ColombiaCatalog_HostAddress = http://localhost:5090
+
+GET {{Enterprise.ColombiaCatalog_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
