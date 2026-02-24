@@ -47,4 +47,11 @@ public class RegionsController : ControllerBase
         await _sync.SyncRegionsAsync(ct);
         return Ok(new { message = "Regiones sincronizadas correctamente" });
     }
+
+    [HttpPost("sync/{id:int}")]
+    public async Task<IActionResult> SyncById(int id, CancellationToken ct)
+    {
+        await _sync.SyncRegionAsync(id, ct);
+        return Ok(new { message = $"Región {id} sincronizada correctamente" });
+    }
 }

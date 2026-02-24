@@ -57,5 +57,36 @@ namespace Enterprise.ColombiaCatalog.Services
             //Guardar cambios
             await _context.SaveChangesAsync(cancellationToken);
         }
+
+        public async Task SyncRegionAsync(int id, CancellationToken cancellationToken = default)
+        {
+            var region = await _apiClient.GetRegionByIdAsync(id, cancellationToken);
+
+            if (region == null)
+                return;
+
+            var existing = await _context.Regions.FindAsync(new object[] { id }, cancellationToken);
+
+            if (existing != null)
+            {
+                existing.Name = region.Name ?? string.Empty;
+                existing.Description = region.Description;
+                existing.SyncedAtUtc = DateTime.UtcNow;
+            }
+            else
+            {
+                var newRegion = new Region
+                {
+                    Id = region.Id,
+                    Name = region.Name ?? string.Empty,
+                    Description = region.Description,
+                    SyncedAtUtc = DateTime.UtcNow
+                };
+
+                _context.Regions.Add(newRegion);
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+        }
     }
 }

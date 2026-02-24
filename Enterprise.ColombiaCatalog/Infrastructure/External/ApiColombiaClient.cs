@@ -29,6 +29,17 @@ public class ApiColombiaClient : IApiColombiaClient
                ?? new List<RegionApiDto>();
     }
 
+    public async Task<RegionApiDto?> GetRegionByIdAsync(int id, CancellationToken ct = default)
+    {
+        using var resp = await _http.GetAsync($"api/v1/Region/{id}", ct);
+        if (!resp.IsSuccessStatusCode)
+            return null;
+
+        var stream = await resp.Content.ReadAsStreamAsync(ct);
+
+        return await JsonSerializer.DeserializeAsync<RegionApiDto>(stream, JsonOptions, ct);
+    }
+
     public async Task<List<DepartmentApiDto>> GetDepartmentsAsync(CancellationToken ct = default)
     {
         using var resp = await _http.GetAsync("api/v1/Department", ct);
@@ -39,4 +50,6 @@ public class ApiColombiaClient : IApiColombiaClient
         return (await JsonSerializer.DeserializeAsync<List<DepartmentApiDto>>(stream, JsonOptions, ct))
                ?? new List<DepartmentApiDto>();
     }
+
+    
 }
