@@ -4,7 +4,7 @@ Objetivo
 Se realizó la integración con el API público api-colombia.com, específicamente con los endpoints:
 
 GET /api/v1/Region
-
+GET /api/v1/Region/{id}
 GET /api/v1/Department
 
 El objetivo fue consumir esta información externa, almacenarla en una base de datos propia y exponer una nueva API interna con arquitectura empresarial.
